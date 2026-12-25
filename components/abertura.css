@@ -1,0 +1,44 @@
+.abertura { position: relative; height: 240vh; height: 240lvh; background: linear-gradient(var(--preto) 50%, var(--creme) 50%); }
+.palco { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--preto); color: var(--creme); }
+.palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.papel { display: none; }
+
+.palavra { position: absolute; left: var(--m); bottom: calc(var(--m) + .2rem); width: min(66vw, 128vh); aspect-ratio: 780 / 208; }
+.palavra svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.por-cortar { color: var(--creme); }
+.cortada { color: var(--preto); clip-path: polygon(0 0, 0 0, 0 0); }
+
+.abertura { outline: none; }
+.canto { position: absolute; left: var(--m); top: 0; height: var(--topo); display: flex; align-items: center; }
+.chamada { position: absolute; right: var(--m); bottom: calc(var(--m) + .2rem); display: grid; justify-items: end; gap: 1.2rem; text-align: right; }
+[data-tinta] { transition: color .3s, background-color .3s; }
+p[data-tinta] { color: var(--texto); }
+
+/* carregamento: duas metades pretas, cortadas na inclinação da marca. O fio da lâmina do G passa bem no meio da tela */
+.cortina { position: fixed; inset: 0; z-index: 20; pointer-events: none; visibility: hidden; transition: visibility 0s .8s; }
+.carregando .cortina { visibility: visible; transition: none; pointer-events: auto; }
+.metade { position: absolute; inset: 0; display: grid; place-items: center; background: var(--preto); transition: transform .8s cubic-bezier(.7, 0, .15, 1); }
+.cima { clip-path: polygon(0 0, 100% 0, 100% calc(50% + 19.44vw), 0 calc(50% - 19.44vw)); transform: translateY(calc(-50% - 19.5vw)); }
+.baixo { clip-path: polygon(0 calc(50% - 19.44vw), 100% calc(50% + 19.44vw), 100% 100%, 0 100%); transform: translateY(calc(50% + 19.5vw)); }
+.carregando .metade { transform: none; transition: none; }
+.metade svg { width: min(42vh, 58vw); overflow: visible; translate: 0 .64%; }
+.cabo { fill: none; stroke: var(--creme); stroke-width: 40; stroke-dasharray: 1 2; animation: traca .55s .05s cubic-bezier(.6, 0, .3, 1) both; }
+.lamina { fill: var(--azul); animation: saca .3s .52s cubic-bezier(.2, .7, .2, 1) both; }
+.baixo .lamina { display: none; }
+.corte { position: absolute; left: 50%; top: 50%; width: 130vmax; height: 3px; margin: -1.5px 0 0 -65vmax; background: var(--branco); rotate: 21.25deg; transition: opacity .25s; opacity: 0; }
+.carregando .corte { opacity: 1; transition: none; animation: risca .3s .74s cubic-bezier(.7, 0, .3, 1) both; }
+@keyframes traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes saca { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes risca { from { transform: scaleX(0); } }
+
+/* em pé: a lâmina desce mais inclinada, a palavra vai de ponta a ponta e o botão ocupa a largura do dedo */
+@media (max-aspect-ratio: 4/5) {
+  .palavra { width: calc(100% - 2 * var(--m)); bottom: calc(100lvh - 100svh + 4.8rem); }
+  .chamada { left: var(--m); bottom: calc(100lvh - 100svh + 1.5rem); justify-items: stretch; text-align: left; gap: 1.1rem; }
+  .canto { top: auto; height: auto; bottom: calc(100lvh - 100svh + 4.8rem + (100vw - 2 * var(--m)) * .2667 + 1rem); }
+}
+
+/* sem placa de vídeo: a mesma luz em CSS, com o papel entrando por recorte */
+.sem-placa .palco::before { content: ""; position: absolute; inset: 0; background: linear-gradient(21.25deg, #000 47%, #031417 55%, #0a434b 61%, #1693a5 65%, #d8d8c0 67.4%, #fff 68%, #fff 70%, #f0f0d8 73%, #d8d8c0 79%, #1693a5 95%, #0a434b); }
+.sem-placa .papel { display: block; position: absolute; inset: 0; background: var(--creme); clip-path: polygon(0 0, 0 0, 0 0); }
+.sem-placa canvas { display: none; }
