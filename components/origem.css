@@ -1,0 +1,31 @@
+.origem { position: relative; height: 250vh; height: 250lvh; scroll-padding-top: var(--topo); background: var(--fundo); color: var(--texto); }
+.garagem { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: clip; }
+.garagem .tampa { display: none; }
+.sala { position: absolute; right: 0; bottom: 0; width: 62%; height: calc(100% - var(--topo)); overflow: visible; }
+.conta { position: absolute; left: var(--m); bottom: 27%; width: 33vw; display: grid; gap: 1.4rem; }
+.conta p:first-child { font-weight: 700; font-size: clamp(1.5rem, min(3.1vw, 5.6vh), 4.4rem); line-height: 1.06; letter-spacing: -.015em; text-wrap: balance; }
+.conta p:last-child { max-width: 24em; text-wrap: pretty; }
+
+/* porta de enrolar: as ripas são da cor da areia, com a frase pintada em cima */
+.porta { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0 var(--m) max(9vh, 4.4rem); color: var(--texto); --ripa: max(34px, 5vh); background: repeating-linear-gradient(to top, var(--areia) 0 calc(var(--ripa) - 3px), #b9b9a2 calc(var(--ripa) - 3px) var(--ripa)); }
+.porta::after { content: ""; position: absolute; inset: auto 0 0; height: max(16px, 2.4vh); background: var(--preto); }
+.porta::before { content: ""; position: absolute; left: 50%; bottom: max(16px, 2.4vh); width: 120px; height: 14px; margin-left: -60px; background: var(--preto); }
+.porta h2 { font-weight: 700; font-size: min(12.4vw, 23vh); line-height: .94; letter-spacing: -.03em; text-wrap: balance; }
+
+@media (max-aspect-ratio: 1/1) {
+  .sala { width: 100%; height: 54%; overflow: hidden; border-top: 3px solid var(--creme); } /* o teto: o fio da luminária não cruza o texto */
+  .conta { top: calc(var(--topo) + 3vh); bottom: auto; width: auto; right: var(--m); gap: .9rem; }
+  .conta p:first-child { font-size: min(7.6vw, 4.6vh); }
+  .porta h2 { font-size: min(17.5vw, 13vh); }
+}
+/* sem movimento: a porta e a sala aparecem uma depois da outra */
+@media (prefers-reduced-motion: reduce) {
+  .origem { height: auto; }
+  .garagem { position: relative; height: 200vh; height: 200lvh; padding-top: 100vh; padding-top: 100lvh; }
+  .garagem .tampa { display: block; }
+  .porta { inset: 0 0 50%; }
+  .sala { height: calc(50% - var(--topo)); }
+  .conta { bottom: 13.5%; }
+  .origem .chegada { top: 50%; }
+}
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) { .sala { height: 27%; } .conta { top: calc(50% + var(--topo) + 3vh); bottom: auto; } }
