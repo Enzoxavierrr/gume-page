@@ -76,8 +76,8 @@ O site abre em `http://localhost:3000`, e a agenda do dono em `/dono`.
 ## Tecnologias
 
 - **Next.js** e **React**, com **TypeScript**. Nenhuma outra biblioteca vai para o navegador.
-- **WebGL** puro para a luz da lâmina, em um shader próprio.
-- **Canvas** para o cabelo, desenhado fio a fio.
+- **WebGL** puro para a luz da lâmina e para o cabelo, desenhado fio a fio, com shaders próprios.
+- **Canvas 2D** como reserva do cabelo, quando não há WebGL.
 - **SVG** para o logo, os retratos e a garagem.
 - **CSS** puro, com as cores da marca em variáveis.
 
