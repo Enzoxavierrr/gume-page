@@ -5,6 +5,7 @@ import "./globals.css";
 const letra = Familjen_Grotesk({ subsets: ["latin"], variable: "--letra", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gume-page.vercel.app"),
   title: "Gume",
   description: "Gume, barbearia. Corte, barba e navalha com hora marcada.",
 };
