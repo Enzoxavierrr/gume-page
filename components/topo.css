@@ -1,0 +1,56 @@
+.topo { position: fixed; inset: 0 0 auto; z-index: 10; pointer-events: none; }
+.barra { position: relative; z-index: 1; height: var(--topo); padding: 0 var(--m); display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.barra > *, .menu { pointer-events: auto; }
+.barra a { color: var(--texto); text-decoration: none; font-weight: 700; transition: color .3s, background-color .3s, opacity .3s, visibility .3s; }
+.barra :focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+
+.simbolo { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 0 -4px; }
+.simbolo svg { width: 40px; height: 40px; }
+.topo:not(.desceu, .aberto) .simbolo { opacity: 0; visibility: hidden; }
+
+.atalhos { display: flex; gap: clamp(1rem, 2.2vw, 2.6rem); margin-right: clamp(.8rem, 1.6vw, 2rem); }
+.atalhos a { display: grid; place-items: center; min-height: 48px; }
+@media (hover: hover) { .atalhos a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; } }
+
+.ja { display: grid; grid-auto-flow: column; place-items: center; min-height: 48px; padding: 0 1.3em; white-space: pre; background: var(--acao); }
+.barra .ja { color: var(--acao-texto); }
+/* sobre o cabelo preto do degradê, botão azul e tecla clara */
+.ja.no-cabelo { --acao: var(--azul); --acao-texto: var(--preto); --acao-sobre: var(--preto); --acao-sobre-texto: var(--creme); }
+:is(.listras, .pessoa).no-cabelo { --texto: var(--creme); --fundo: var(--preto); }
+@media (hover: hover) { .barra .ja:hover { background: var(--acao-sobre); color: var(--acao-sobre-texto); } }
+
+.listras, .pessoa { position: relative; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 0; background: var(--texto); cursor: pointer; transition: background-color .3s, opacity .3s, visibility .3s; }
+.pessoa { display: grid; place-items: center; color: var(--fundo); }
+.pessoa svg { width: 22px; height: 22px; transition: color .3s; }
+@media (hover: hover) { :is(.listras, .pessoa):hover { background: var(--acao-sobre); } .pessoa:hover { color: var(--acao-sobre-texto); } .listras:hover i { background: var(--acao-sobre-texto); } }
+.listras i { position: absolute; left: 13px; width: 22px; height: 3px; background: var(--fundo); transition: transform .35s cubic-bezier(.16, 1, .3, 1), clip-path .2s, background-color .3s; }
+.listras i:nth-child(1) { top: 15px; } .listras i:nth-child(2) { top: 22.5px; } .listras i:nth-child(3) { top: 30px; }
+.aberto .listras i:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.aberto .listras i:nth-child(2) { clip-path: inset(0 50%); }
+.aberto .listras i:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* menu aberto: a folha preta desce pela lâmina, igual à confirmação da agenda */
+.menu { position: fixed; inset: 0; padding: calc(var(--topo) + 2vh) var(--m) var(--m); display: flex; flex-direction: column; justify-content: space-between; background: var(--fundo); color: var(--texto); overflow-y: auto; clip-path: polygon(0 -60vw, 100% -20vw, 100% -20vw, 0 -60vw); visibility: hidden; transition: clip-path .55s cubic-bezier(.6, 0, .2, 1), visibility 0s .55s; }
+.aberto .menu { clip-path: polygon(0 -60vw, 100% -20vw, 100% calc(100% + 45vw), 0 calc(100% + 5vw)); visibility: visible; transition: clip-path .7s cubic-bezier(.6, 0, .2, 1), visibility 0s; }
+.menu ul { margin: 0; padding: 0; list-style: none; }
+.menu a { display: inline-block; color: inherit; text-decoration: none; font-weight: 700; font-size: clamp(3rem, min(9vw, 12.8vh), 11rem); line-height: 1.12; letter-spacing: -.025em; transition: color .2s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+.menu a[aria-current] { color: var(--azul); }
+@media (hover: hover) { .menu a:hover { color: var(--azul); transform: translateX(.12em); } }
+.aberto .barra [data-tinta] { --texto: var(--creme); --fundo: var(--preto); --acao: var(--azul); --acao-texto: var(--preto); --acao-sobre: var(--creme); --acao-sobre-texto: var(--preto); }
+.parada { overflow: hidden; scrollbar-gutter: stable; }
+
+/* atrás da cortina, o Tab não encontra o topo */
+body:has(.abertura.carregando) .topo { visibility: hidden; }
+
+@media (min-aspect-ratio: 4/5) { .canto { transition: opacity .3s; } .topo:is(.desceu, .aberto) ~ main .canto { opacity: 0; } }
+@media (min-width: 901px) {
+  .topo.desceu .atalhos, .topo.aberto .atalhos, .topo:not(.desceu, .aberto) .listras { display: none; }
+}
+@media (max-width: 900px) { .atalhos { display: none; } }
+@media (max-width: 520px) { .ja span { display: none; } }
+@media (max-aspect-ratio: 4/5) { .menu a { font-size: min(17vw, 11vh); } }
+
+/* a porta para a visão do dono */
+.entrada > svg { width: 56px; height: 56px; padding: 15px; margin-bottom: 24px; background: var(--azul); color: var(--preto); }
+.entrada p { margin: 14px 0 30px; text-wrap: pretty; }
+.entrada div { display: flex; flex-wrap: wrap; gap: 10px; }
