@@ -2,6 +2,8 @@
 
 Site de uma barbearia que não existe, com agendamento e a agenda do dono. A barra do G é uma navalha, e é ela que corta a página inteira.
 
+**[Ver no ar](https://gume-page.vercel.app)** · [Visão do dono](https://gume-page.vercel.app/dono)
+
 ![A luz da lâmina corta a primeira tela, a palavra Gume troca de cor e o pente vai do quatro ao zero](docs/capa.webp)
 
 Projeto de portfólio. A barbearia, os barbeiros, os clientes e os preços são inventados.
